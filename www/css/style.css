@@ -1128,34 +1128,36 @@ nav {
   right: 0;
   bottom: 0;
   z-index: 50;
-  background: color-mix(in srgb, var(--card) 94%, transparent);
+  background: color-mix(in srgb, var(--card) 96%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-top: 1px solid var(--bd);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
 }
 
 #nav-inner {
   max-width: 960px;
   margin: 0 auto;
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   align-items: center;
-  justify-content: space-around;
-  gap: 2px;
+  gap: 6px;
   width: 100%;
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
 }
 
 #nav-inner button {
   position: relative;
-  flex: 1 1 0;
+  z-index: 1;
+  width: 100%;
   min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
-  padding: 6px 2px;
+  padding: 7px 6px;
   border-radius: 12px;
   font-size: 11px;
   font-weight: 600;
@@ -1164,14 +1166,14 @@ nav {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  transition: color 0.15s ease, background 0.15s ease;
+  transition: color 0.12s ease;
 }
 
 #nav-inner button.on {
   color: var(--pri);
   background: var(--pri-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pri) 28%, transparent);
 }
-
 .nav-icon {
   width: 21px;
   height: 21px;
