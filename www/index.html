@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E7A3B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="TANILUR — Marketplace hasil tani segar langsung dari petani lokal.">
+  <title>TANILUR — Marketplace Hasil Tani</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand-lockup" onclick="show('beranda')" style="cursor:pointer">
+        <img src="assets/logo-tanilur.png" alt="Logo TANILUR" onerror="this.style.display='none'">
+        <div>
+          <h1>TANILUR</h1>
+          <span class="brand-caption">Pasar Hasil Tani Modern</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-install hidden" id="btn-install-pwa" onclick="installPWA()">📲 Install</button>
+        <button class="icon-btn" onclick="show('ai')" title="Asisten AI" aria-label="Asisten AI">🤖</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Ganti tema" aria-label="Ganti tema">🌓</button>
+        <button class="btn btn-sm fill" id="btn-header-login" onclick="openLoginModal('konsumen')">Masuk</button>
+        <button class="avatar hidden" id="avatar-btn" onclick="show('akun')" aria-label="Profil akun">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="s-beranda" class="screen on">
+        <div class="home-hero">
+          <div class="home-hero-text">
+            <span class="eyebrow">LANGSUNG DARI KEBUN LOKAL</span>
+            <h2>Hasil tani segar, harga adil untuk semua.</h2>
+            <p>Terhubung langsung dengan petani pilihan dengan stok real-time dan pembayaran terverifikasi.</p>
+          </div>
+          <div class="home-hero-actions">
+            <button class="btn fill btn-sm" onclick="document.getElementById('search-input').focus()">Belanja Sekarang</button>
+            <button class="btn btn-sm btn-ghost-light" id="hero-seller-btn" onclick="handleSellerCta()">Mulai Jual</button>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input type="search" id="search-input" placeholder="Cari cabai, tomat, kentang, atau nama petani..." autocomplete="off">
+        </div>
+        <div class="chips-scroll" id="cat-chips"></div>
+        <div class="section-bar">
+          <h3>Lapak E-Commerce</h3>
+          <span id="katalog-count" class="meta"></span>
+        </div>
+        <div class="product-grid" id="katalog-grid"></div>
+      </section>
+
+      <section id="s-keranjang" class="screen">
+        <h2>Keranjang Belanja</h2>
+        <div id="keranjang-content"></div>
+      </section>
+
+      <section id="s-pembayaran" class="screen">
+        <div id="pembayaran-content"></div>
+      </section>
+
+      <section id="s-pesanan" class="screen">
+        <h2>Riwayat Pesanan</h2>
+        <div id="pesanan-content"></div>
+      </section>
+
+      <section id="s-toko" class="screen">
+        <div id="toko-content"></div>
+      </section>
+
+      <section id="s-keuangan" class="screen">
+        <div id="keuangan-content"></div>
+      </section>
+
+      <section id="s-admin" class="screen">
+        <div id="admin-content"></div>
+      </section>
+
+      <section id="s-ai" class="screen">
+        <div id="ai-content"></div>
+      </section>
+
+      <section id="s-akun" class="screen">
+        <h2>Profil &amp; Akun</h2>
+        <div id="akun-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <button class="ai-fab" id="ai-fab" onclick="show('ai')" title="Tanya Asisten AI Tanilur" aria-label="Tanya Asisten AI">🤖</button>
+
+  <nav aria-label="Navigasi utama">
+    <div id="nav-inner"></div>
+  </nav>
+
+  <!-- Modal Auth -->
+  <div class="modal" id="modal-login">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeLoginModal()" aria-label="Tutup">✕</button>
+      <img class="auth-logo" src="assets/logo-tanilur.png" alt="Logo TANILUR" onerror="this.style.display='none'">
+      <h2 class="text-center" id="auth-title">Masuk ke TANILUR</h2>
+      <p class="subtitle" id="auth-subtitle">Masuk menggunakan username dan kata sandi</p>
+
+      <div id="register-name-wrap" class="hidden">
+        <div class="lbl">Nama Lengkap</div>
+        <input type="text" id="auth-fullname" placeholder="Contoh: Budi Santoso" maxlength="50">
+      </div>
+
+      <div class="lbl">Username</div>
+      <input type="text" id="auth-username" placeholder="Masukkan username (3–24 karakter)" autocomplete="username" maxlength="24">
+
+      <div class="lbl">Kata sandi</div>
+      <input type="password" id="auth-password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+
+      <div id="register-role-wrap" class="hidden">
+        <div class="lbl">Daftar sebagai</div>
+        <div class="role-chips">
+          <button type="button" class="role-chip active" data-role="konsumen" onclick="selectLoginRole('konsumen')">
+            <span>🛒</span>Konsumen
+          </button>
+          <button type="button" class="role-chip" data-role="petani" onclick="selectLoginRole('petani')">
+            <span>🚜</span>Petani
+          </button>
+        </div>
+      </div>
+
+      <button class="btn fill btn-lg" id="auth-submit" style="width:100%;margin-top:16px" onclick="loginAccount()">Masuk</button>
+      <p class="subtitle auth-switch">
+        <span id="auth-switch-text">Belum punya akun?</span>
+        <button type="button" class="link-btn-inline" id="auth-switch-btn" onclick="setAuthMode('register')">Daftar sekarang</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Detail Produk -->
+  <div class="modal" id="modal-product">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeProductModal()" aria-label="Tutup">✕</button>
+      <div id="modal-product-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Form Produk (Tambah/Edit) -->
+  <div class="modal" id="modal-product-form">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeProductFormModal()" aria-label="Tutup">✕</button>
+      <h2 id="pf-title" style="margin-top:0">Tambah Produk</h2>
+      <div id="pf-owner-info" class="demo-note hidden" style="text-align:left;margin:0 0 10px"></div>
+      <input type="hidden" id="pf-id">
+      <div class="lbl">Nama Produk</div>
+      <input type="text" id="pf-name" placeholder="Contoh: Cabai Merah Keriting">
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Kategori</div>
+          <select id="pf-cat">
+            <option value="sayur">Sayur</option>
+            <option value="buah">Buah</option>
+            <option value="bumbu">Bumbu</option>
+            <option value="biji">Biji-bijian</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Harga (Rp)</div>
+          <input type="number" id="pf-price" min="0" value="15000">
+        </div>
+        <div>
+          <div class="lbl">Satuan</div>
+          <select id="pf-unit">
+            <option value="kg">kg</option>
+            <option value="ikat">ikat</option>
+            <option value="buah">buah</option>
+            <option value="pack">pack</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Stok</div>
+          <input type="number" id="pf-stock" min="0" value="20">
+        </div>
+        <div>
+          <div class="lbl">Asal Daerah</div>
+          <input type="text" id="pf-area" placeholder="Klaten">
+        </div>
+      </div>
+      <div class="lbl">URL Foto Produk (opsional)</div>
+      <input type="url" id="pf-image" placeholder="https://...">
+      <div class="lbl">Deskripsi Singkat</div>
+      <textarea id="pf-desc" rows="2" placeholder="Hasil panen segar hari ini..."></textarea>
+      <label class="check-row">
+        <input type="checkbox" id="pf-organic"> <span>Produk Organik</span>
+      </label>
+      <div class="btns">
+        <button type="button" class="btn" onclick="closeProductFormModal()">Batal</button>
+        <button type="button" class="btn fill" onclick="saveProductForm()">Simpan Produk</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Modal Tambah / Edit Pengguna (Admin) -->
+  <div class="modal" id="modal-user-form">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeUserFormModal()" aria-label="Tutup">✕</button>
+      <h2 id="uf-title" style="margin-top:0">Tambah Pengguna Baru</h2>
+      <input type="hidden" id="uf-id">
+
+      <div class="lbl">Nama Lengkap</div>
+      <input type="text" id="uf-fullname" placeholder="Contoh: Budi Santoso">
+
+      <div class="lbl">Username</div>
+      <input type="text" id="uf-username" placeholder="3–24 karakter (huruf/angka/_.-)">
+
+      <div class="lbl">Kata Sandi</div>
+      <input type="text" id="uf-password" placeholder="Minimal 6 karakter">
+
+      <div class="lbl">Role Akun</div>
+      <select id="uf-role">
+        <option value="konsumen">Konsumen</option>
+        <option value="petani">Petani</option>
+      </select>
+
+      <div class="lbl">Alamat (opsional)</div>
+      <input type="text" id="uf-address" placeholder="Contoh: Klaten / Sleman">
+
+      <div class="btns" style="margin-top:16px">
+        <button type="button" class="btn" onclick="closeUserFormModal()">Batal</button>
+        <button type="button" class="btn fill" id="uf-submit" onclick="adminSaveUser()">Simpan Pengguna</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
