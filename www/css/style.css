@@ -106,6 +106,12 @@ h3 { font-size: 16px; font-weight: 800; }
 .home-hero p { font-size: 13px; opacity: 0.9; max-width: 520px; }
 .home-hero-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .btn-ghost-light { border-color: rgba(255,255,255,0.55) !important; color: #fff !important; background: rgba(255,255,255,0.12) !important; }
+#download {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
 
 /* Inputs */
 .search-bar { margin: 4px 0 12px; }
@@ -185,7 +191,11 @@ input:focus, select:focus, textarea:focus {
 .btn-sm { padding: 7px 11px; font-size: 11px; flex: none; }
 .btn-lg { padding: 13px 16px; font-size: 15px; }
 .btns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-.btn-install { background: var(--acc); border-color: var(--acc); color: #1D2C22; }
+.btn-install {
+  background: var(--pri, #1E7A3B);
+  color: #ffffff;
+  border: 1.5px solid var(--pri, #1E7A3B);
+}
 .link-btn { background: none; border: 0; color: var(--bad); font-size: 12px; font-weight: 700; margin-top: 4px; }
 .link-btn-inline { background: none; border: 0; color: var(--pri); font-weight: 800; font-size: 13px; text-decoration: underline; }
 
