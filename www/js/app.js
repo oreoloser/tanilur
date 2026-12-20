@@ -1816,9 +1816,10 @@ function init() {
     deferredInstallPrompt = e;
     $('btn-install-pwa')?.classList.remove('hidden');
   });
-
-  if (!window.cordova && 'serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js')
+      .then(reg => console.log('SW aktif:', reg.scope))
+      .catch(err => console.error('SW gagal:', err));
   }
 }
 
