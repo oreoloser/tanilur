@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "app.vercel.tanilur.twa",
+        "sha256_cert_fingerprints": ["50:BC:BD:79:1D:0A:3C:CB:1C:5A:80:72:86:05:AE:A4:DD:EC:5E:95:02:60:82:B7:7A:44:D6:90:EE:59:91:99"]
+      }
+    }]
