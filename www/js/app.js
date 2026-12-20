@@ -1,3 +1,10 @@
+// ===== Konfigurasi Supabase =====
+const SUPABASE_URL = 'https://ssgvzctbmdvcnsnxzknm.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_XKjGCRZ7dKzjPaPKsK9SkA_tjoPLO9X';
+const sb = (window.supabase && typeof window.supabase.createClient === 'function')
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
+  : null;
+
 (function migrateLegacyStorage() {
   const map = [
     ['taniyog_v3_products', 'tanilur_v3_products'],
@@ -216,6 +223,168 @@ function productArtwork(p) {
   if (!src) return `<span aria-label="${alt}"></span>`;
   const finalSrc = src.startsWith('data:image/') ? src : encodeURI(src);
   return `<img src="${esc(finalSrc)}" alt="${alt}" loading="lazy" onerror="this.style.display='none';">`;
+}
+
+// ===== Supabase Sync Helpers =====
+function normalizeUserRow(u) {
+  return {
+    user_id: u.user_id,
+    username: u.username,
+    password: u.password,
+    fullName: u.fullName || u.username,
+    address: u.address || '',
+    photoUrl: u.photoUrl || '',
+    role: ['admin', 'petani', 'konsumen'].includes(u.role) ? u.role : 'konsumen',
+    active: u.active !== false,
+    createdAt: u.createdAt || new Date().toISOString()
+  };
+}
+
+function normalizeProductRow(p) {
+  const cats = getProductCategories(p);
+  return {
+    id: p.id,
+    name: p.name,
+    category: cats[0],
+    categories: cats,
+    producer: p.producer || '',
+    area: p.area || 'Lokal',
+    price: Number(p.price || 0),
+    stock: Number(p.stock || 0),
+    unit: p.unit || 'kg',
+    organic: !!p.organic,
+    status: p.status || 'approved',
+    owner_id: p.owner_id || 'seed',
+    desc: p.desc || '',
+    image: p.image || '',
+    createdAt: p.createdAt || null
+  };
+}
+
+function normalizeOrderRow(o) {
+  return {
+    id: o.id,
+    buyer_user_id: o.buyer_user_id || '',
+    buyerName: o.buyerName || '',
+    buyerUsername: o.buyerUsername || '',
+    buyerAddress: o.buyerAddress || '-',
+    items: o.items || '',
+    itemsDetail: Array.isArray(o.itemsDetail) ? o.itemsDetail : [],
+    total: Number(o.total || 0),
+    status: o.status || 'pending',
+    statusText: o.statusText || 'Menunggu Konfirmasi Admin',
+    createdAt: o.createdAt || new Date().toISOString(),
+    paidAt: o.paidAt || null,
+    approvedBy: o.approvedBy || null
+  };
+}
+
+async function syncUpsertUser(user) {
+  if (!sb || !user) return;
+  const { error } = await sb.from('tanilur_users').upsert(normalizeUserRow(user), { onConflict: 'user_id' });
+  if (error) console.error('Supabase upsert user gagal:', error.message);
+}
+
+async function syncDeleteUser(userId) {
+  if (!sb || !userId) return;
+  const { error } = await sb.from('tanilur_users').delete().eq('user_id', userId);
+  if (error) console.error('Supabase delete user gagal:', error.message);
+}
+
+async function syncUpsertProduct(product) {
+  if (!sb || !product) return;
+  const { error } = await sb.from('tanilur_products').upsert(normalizeProductRow(product), { onConflict: 'id' });
+  if (error) console.error('Supabase upsert product gagal:', error.message);
+}
+
+async function syncDeleteProduct(productId) {
+  if (!sb || !productId) return;
+  const { error } = await sb.from('tanilur_products').delete().eq('id', productId);
+  if (error) console.error('Supabase delete product gagal:', error.message);
+}
+
+async function syncUpsertOrder(order) {
+  if (!sb || !order) return;
+  const { error } = await sb.from('tanilur_orders').upsert(normalizeOrderRow(order), { onConflict: 'id' });
+  if (error) console.error('Supabase upsert order gagal:', error.message);
+}
+
+async function syncFromSupabase() {
+  if (!sb) return;
+  try {
+    const [uRes, pRes, oRes] = await Promise.all([
+      sb.from('tanilur_users').select('*'),
+      sb.from('tanilur_products').select('*'),
+      sb.from('tanilur_orders').select('*')
+    ]);
+
+    let changed = false;
+
+    if (!uRes.error && Array.isArray(uRes.data)) {
+      if (uRes.data.length === 0) {
+        const admin = state.users.find(u => u.user_id === 'usr_admin');
+        if (admin) await syncUpsertUser(admin);
+      } else {
+        state.users = uRes.data.map(normalizeUserRow);
+        if (!state.users.some(u => u.username.toLowerCase() === 'admin')) {
+          const admin = {
+            user_id: 'usr_admin', username: 'admin', password: 'admin',
+            fullName: 'Administrator Tanilur', address: 'Kantor Pusat Tanilur',
+            photoUrl: '', role: 'admin', active: true, createdAt: new Date().toISOString()
+          };
+          state.users.push(admin);
+          syncUpsertUser(admin);
+        }
+        save(STORAGE.users, state.users);
+        changed = true;
+      }
+    }
+
+    if (!pRes.error && Array.isArray(pRes.data)) {
+      if (pRes.data.length === 0) {
+        const seeds = SEED_PRODUCTS.map(normalizeProductRow);
+        const { error: seedErr } = await sb.from('tanilur_products').upsert(seeds, { onConflict: 'id' });
+        if (seedErr) console.error('Seed produk ke Supabase gagal:', seedErr.message);
+      } else {
+        state.products = pRes.data.map(normalizeProductRow);
+        save(STORAGE.products, state.products);
+        changed = true;
+      }
+    }
+
+    if (!oRes.error && Array.isArray(oRes.data)) {
+      state.orders = oRes.data
+        .map(normalizeOrderRow)
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      save(STORAGE.orders, state.orders);
+      changed = true;
+    }
+
+    if (state.userId) {
+      const stillExists = state.users.find(u => u.user_id === state.userId && u.active !== false);
+      if (stillExists) {
+        state.username = stillExists.username;
+        state.role = stillExists.role;
+      }
+    }
+
+    if (changed) {
+      rebuildNav();
+      updateHeader();
+      const tab = state.activeScreen;
+      if (tab === 'beranda') renderBeranda();
+      if (tab === 'keranjang') renderKeranjang();
+      if (tab === 'pembayaran') renderPembayaran();
+      if (tab === 'pesanan') renderPesanan();
+      if (tab === 'toko') renderToko();
+      if (tab === 'keuangan') renderKeuangan();
+      if (tab === 'admin') renderAdmin();
+      if (tab === 'akun') renderAkun();
+    }
+    console.log('Supabase sinkronisasi selesai');
+  } catch (e) {
+    console.warn('Tidak dapat sinkron ke Supabase (mode offline):', e);
+  }
 }
 
 // ===== Persistence & Migrasi V3 -> V4 =====
@@ -647,7 +816,10 @@ function checkout() {
 
   state.cart.forEach(item => {
     const prod = state.products.find(p => p.id === item.id);
-    if (prod) prod.stock = Math.max(0, prod.stock - item.qty);
+    if (prod) {
+      prod.stock = Math.max(0, prod.stock - item.qty);
+      syncUpsertProduct(prod);
+    }
   });
 
   const order = {
@@ -669,6 +841,7 @@ function checkout() {
   saveProducts();
   saveOrders();
   saveCart();
+  syncUpsertOrder(order);
 
   state.currentPaymentOrderId = orderId;
   rebuildNav();
@@ -1007,25 +1180,29 @@ function saveProductForm() {
     organic: $('pf-organic').checked
   };
 
+  let targetProduct = null;
   if (editId) {
     const p = state.products.find(x => x.id === editId);
     if (!p || !canManageProduct(p)) return toast('Akses ditolak: bukan produk milikmu.');
     Object.assign(p, payload);
+    targetProduct = p;
   } else {
     const user = getCurrentUser();
-    state.products.unshift({
+    targetProduct = {
       id: uid('p'),
       ...payload,
       producer: user.fullName || user.username,
       status: 'approved',
       owner_id: user.user_id,
       createdAt: new Date().toISOString()
-    });
+    };
+    state.products.unshift(targetProduct);
   }
 
   if (!saveProducts()) {
     return toast('Penyimpanan penuh. Gunakan foto dengan ukuran lebih kecil atau URL.');
   }
+  syncUpsertProduct(targetProduct);
 
   state.tempProductImage = '';
   toast(editId ? 'Produk berhasil diperbarui.' : 'Produk baru berhasil diunggah.');
@@ -1043,6 +1220,7 @@ function deleteProduct(id) {
   state.cart = state.cart.filter(c => c.id !== id);
   saveProducts();
   saveCart();
+  syncDeleteProduct(id);
   rebuildNav();
   toast('Produk dihapus.');
   if (state.activeScreen === 'toko') renderToko();
@@ -1321,14 +1499,18 @@ function adminSaveUser() {
 
     // Sinkronkan nama penjual di produk milik user ini
     state.products.forEach(p => {
-      if (p.owner_id === u.user_id) p.producer = u.fullName;
+      if (p.owner_id === u.user_id) {
+        p.producer = u.fullName;
+        syncUpsertProduct(p);
+      }
     });
     saveProducts();
     saveUsers();
+    syncUpsertUser(u);
     closeUserFormModal();
     toast(`Data pengguna @${username} berhasil diperbarui.`);
   } else {
-    state.users.push({
+    const newUser = {
       user_id: uid('usr'),
       username,
       password,
@@ -1338,8 +1520,10 @@ function adminSaveUser() {
       role,
       active: true,
       createdAt: new Date().toISOString()
-    });
+    };
+    state.users.push(newUser);
     saveUsers();
+    syncUpsertUser(newUser);
     closeUserFormModal();
     toast(`Pengguna @${username} (${role}) berhasil ditambahkan.`);
   }
@@ -1361,6 +1545,7 @@ function adminConfirmPayment(orderId) {
   o.paidAt = new Date().toISOString();
   o.approvedBy = state.username;
   saveOrders();
+  syncUpsertOrder(o);
   toast(`Pesanan ${o.id} berhasil dikonfirmasi Lunas.`);
   if (state.activeScreen === 'keuangan') renderKeuangan();
   else renderAdmin();
@@ -1373,6 +1558,7 @@ function adminUpdateStock(productId) {
   if (!p || !input) return;
   p.stock = Math.max(0, Number(input.value) || 0);
   saveProducts();
+  syncUpsertProduct(p);
   toast(`Stok ${p.name} diperbarui menjadi ${p.stock}.`);
   renderAdmin();
 }
@@ -1383,6 +1569,7 @@ function adminChangeRole(userId, newRole) {
   if (!u) return;
   u.role = newRole;
   saveUsers();
+  syncUpsertUser(u);
   toast(`Role ${u.username} diubah menjadi ${newRole}.`);
   renderAdmin();
 }
@@ -1407,6 +1594,8 @@ function adminDeleteUser(userId) {
   saveUsers();
   saveProducts();
   saveCart();
+  syncDeleteUser(userId);
+  removedIds.forEach(pid => syncDeleteProduct(pid));
   rebuildNav();
   toast(`Akun @${u.username} beserta produknya dihapus.`);
   renderAdmin();
@@ -1503,6 +1692,7 @@ function handleProfilePhotoFile(input) {
       if (!user) return;
       user.photoUrl = compressedDataUrl;
       if (saveUsers()) {
+        syncUpsertUser(user);
         updateHeader();
         toast('Foto profil berhasil diperbarui.');
         renderAkun();
@@ -1522,6 +1712,7 @@ function removeProfilePhoto() {
   if (!user) return;
   user.photoUrl = '';
   saveUsers();
+  syncUpsertUser(user);
   updateHeader();
   toast('Foto profil dihapus.');
   renderAkun();
@@ -1541,11 +1732,15 @@ function saveProfile() {
 
   // Sinkronkan nama penjual di produk milik user ini
   state.products.forEach(p => {
-    if (p.owner_id === user.user_id) p.producer = user.fullName;
+    if (p.owner_id === user.user_id) {
+      p.producer = user.fullName;
+      syncUpsertProduct(p);
+    }
   });
 
   saveProducts();
   saveUsers();
+  syncUpsertUser(user);
   updateHeader();
   toast('Profil berhasil diperbarui.');
   renderAkun();
@@ -1574,6 +1769,7 @@ function changePassword() {
 
   user.password = newPass;
   saveUsers();
+  syncUpsertUser(user);
 
   $('prof-old-pass').value = '';
   $('prof-new-pass').value = '';
@@ -1590,6 +1786,7 @@ function activatePetaniMode() {
   state.role = 'petani';
   saveUsers();
   saveSession();
+  syncUpsertUser(user);
   rebuildNav();
   updateHeader();
   toast('Akun berhasil diupgrade menjadi Petani. Sekarang kamu bisa jual & beli!');
@@ -1650,6 +1847,7 @@ function registerAccount() {
 
   state.users.push(user);
   saveUsers();
+  syncUpsertUser(user);
   establishSession(user);
   toast(`Akun ${user.role} berhasil dibuat.`);
 }
@@ -1816,11 +2014,15 @@ function init() {
     deferredInstallPrompt = e;
     $('btn-install-pwa')?.classList.remove('hidden');
   });
-if ('serviceWorker' in navigator) {
+
+  if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js')
       .then(reg => console.log('SW aktif:', reg.scope))
       .catch(err => console.error('SW gagal:', err));
   }
+
+  // Tarik & sinkronkan data terbaru dari Supabase
+  syncFromSupabase();
 }
 
 document.addEventListener('DOMContentLoaded', init);
