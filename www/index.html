@@ -1,1382 +1,252 @@
-/* ===== Reset & Variabel Tema ===== */
-:root {
-  --pri: #1E7A3B;
-  --pri-dark: #145729;
-  --pri-soft: #E6F4EA;
-  --accent: #F59E0B;
-  --bg: #F4F7F5;
-  --card: #FFFFFF;
-  --tx: #142218;
-  --mut: #5C6B61;
-  --bd: #DDE6DF;
-  --good: #15803D;
-  --good-bg: #DCFCE7;
-  --warn: #B45309;
-  --warn-bg: #FEF3C7;
-  --bad: #B91C1C;
-  --bad-bg: #FEE2E2;
-  --shadow-sm: 0 2px 8px rgba(20, 34, 24, 0.05);
-  --shadow-md: 0 10px 26px rgba(20, 34, 24, 0.09);
-  --radius: 16px;
-  --radius-sm: 12px;
-  --nav-h: 68px;
-}
-
-[data-theme="dark"] {
-  --pri: #2EA353;
-  --pri-dark: #1E7A3B;
-  --pri-soft: #173321;
-  --bg: #0D1410;
-  --card: #151F19;
-  --tx: #EAF3EC;
-  --mut: #94A89B;
-  --bd: #24332A;
-  --good: #4ADE80;
-  --good-bg: #143622;
-  --warn: #FBBF24;
-  --warn-bg: #3A2A0A;
-  --bad: #F87171;
-  --bad-bg: #3B1515;
-  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.4);
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  -webkit-tap-highlight-color: transparent;
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Bricolage Grotesque', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--tx);
-  line-height: 1.5;
-  min-height: 100vh;
-  padding-bottom: calc(var(--nav-h) + 28px + env(safe-area-inset-bottom));
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-h1, h2, h3, h4 {
-  font-weight: 700;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
-}
-
-h2 {
-  font-size: clamp(20px, 4.5vw, 24px);
-  margin: 8px 0 14px;
-}
-
-h3 {
-  font-size: 16px;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--tx);
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-}
-
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-input, select, textarea {
-  width: 100%;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: var(--radius-sm);
-  padding: 10px 12px;
-  outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-input:focus, select:focus, textarea:focus {
-  border-color: var(--pri);
-  box-shadow: 0 0 0 3px rgba(30, 122, 59, 0.15);
-}
-
-textarea {
-  resize: vertical;
-}
-
-/* ===== Utilities ===== */
-.hidden { display: none !important; }
-.text-center { text-align: center; }
-.fw-700 { font-weight: 700; }
-.mt-8 { margin-top: 8px; }
-.mt-12 { margin-top: 12px; }
-.meta {
-  font-size: 12px;
-  color: var(--mut);
-  line-height: 1.4;
-}
-
-/* ===== Layout Utama ===== */
-.app {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 14px;
-}
-
-main {
-  padding-top: 12px;
-}
-
-.screen {
-  display: none;
-  animation: fadeIn 0.2s ease;
-}
-
-.screen.on {
-  display: block;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(4px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== Header ===== */
-.header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: nowrap;
-  padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-  margin: 0 -14px;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--bd);
-}
-
-.brand-lockup {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-  flex-shrink: 1;
-}
-
-.brand-lockup img {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  object-fit: contain;
-  flex-shrink: 0;
-}
-
-.brand-text {
-  min-width: 0;
-}
-
-.brand-lockup h1,
-.brand-text h1 {
-  font-size: clamp(16px, 4.4vw, 20px);
-  font-weight: 800;
-  line-height: 1.05;
-  color: var(--pri);
-  letter-spacing: -0.03em;
-  white-space: nowrap;
-}
-
-.brand-caption {
-  display: block;
-  font-size: 11px;
-  color: var(--mut);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.icon-btn {
-  width: 36px;
-  height: 36px;
-  border-radius: 11px;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 16px;
-  flex-shrink: 0;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, border-color 0.15s ease;
-}
-
-.icon-btn:hover {
-  border-color: var(--pri);
-  transform: translateY(-1px);
-}
-
-.avatar {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--pri);
-  color: #fff;
-  font-weight: 800;
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border: 2px solid var(--pri-soft);
-  flex-shrink: 0;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ===== Tombol ===== */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  font-weight: 600;
-  font-size: 14px;
-  background: var(--card);
-  color: var(--tx);
-  border: 1px solid var(--bd);
-  white-space: nowrap;
-  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
-}
-
-.btn:hover:not(:disabled) {
-  border-color: var(--pri);
-  transform: translateY(-1px);
-}
-
-.btn:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.btn.fill {
-  background: var(--pri);
-  color: #FFFFFF;
-  border-color: var(--pri);
-}
-
-.btn.fill:hover:not(:disabled) {
-  background: var(--pri-dark);
-  border-color: var(--pri-dark);
-}
-
-.btn.danger {
-  background: var(--bad-bg);
-  color: var(--bad);
-  border-color: transparent;
-}
-
-.btn.danger:hover:not(:disabled) {
-  border-color: var(--bad);
-}
-
-.btn-sm {
-  padding: 7px 12px;
-  font-size: 12.5px;
-  border-radius: 10px;
-}
-
-.btn-lg {
-  padding: 12px 18px;
-  font-size: 15px;
-  border-radius: 14px;
-}
-
-.btn-install {
-  background: var(--pri-soft);
-  color: var(--pri);
-  border-color: var(--pri);
-  padding: 6px 12px;
-  font-size: 12px;
-}
-
-.btn-ghost-light {
-  background: rgba(255, 255, 255, 0.16);
-  color: #FFFFFF;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(4px);
-}
-
-.btn-ghost-light:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.28);
-  border-color: #FFFFFF;
-}
-
-.link-btn {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--bad);
-  margin-top: 4px;
-}
-
-.link-btn-inline {
-  font-weight: 700;
-  color: var(--pri);
-  text-decoration: underline;
-  margin-left: 4px;
-}
-
-.btns {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-/* ===== Hero Banner ===== */
-.home-hero,
-.hero {
-  background: linear-gradient(135deg, #1E7A3B 0%, #145729 65%, #0F4220 100%);
-  color: #FFFFFF;
-  border-radius: 22px;
-  padding: clamp(18px, 4vw, 28px);
-  margin-bottom: 14px;
-  box-shadow: 0 10px 28px rgba(20, 87, 41, 0.22);
-  position: relative;
-  overflow: hidden;
-}
-
-.home-hero::after,
-.hero::after {
-  content: '';
-  position: absolute;
-  right: -40px;
-  top: -40px;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-.eyebrow,
-.hero-kicker {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: #E6F4EA;
-  margin-bottom: 8px;
-}
-
-.home-hero h2,
-.hero h2 {
-  font-size: clamp(21px, 5vw, 32px);
-  line-height: 1.18;
-  margin: 4px 0 8px;
-  color: #FFFFFF;
-}
-
-.home-hero p,
-.hero p {
-  font-size: 13.5px;
-  color: rgba(255, 255, 255, 0.88);
-  max-width: 560px;
-}
-
-.home-hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.home-hero-actions .btn.fill {
-  background: #FFFFFF;
-  color: #145729;
-  border-color: #FFFFFF;
-}
-
-.home-hero-actions .btn.fill:hover {
-  background: #E6F4EA;
-}
-
-/* ===== Pencarian & Filter Kategori ===== */
-.search-bar {
-  margin: 12px 0 10px;
-}
-
-.search-bar input {
-  padding: 12px 16px;
-  border-radius: 14px;
-  font-size: 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.chips-scroll {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 2px 0 8px;
-  scrollbar-width: none;
-}
-
-.chips-scroll::-webkit-scrollbar {
-  display: none;
-}
-
-.chip {
-  padding: 7px 14px;
-  border-radius: 999px;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  color: var(--mut);
-  font-size: 13px;
-  font-weight: 600;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.15s ease;
-}
-
-.chip.on {
-  background: var(--pri);
-  color: #FFFFFF;
-  border-color: var(--pri);
-}
-
-.section-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin: 14px 0 10px;
-}
-
-/* ===== Grid & Kartu Produk ===== */
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (min-width: 640px) {
-  .product-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px;
-  }
-}
-
-@media (min-width: 900px) {
-  .product-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.product-card {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: var(--radius);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-}
-
-.product-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--pri);
-}
-
-.product-img {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  background: var(--pri-soft);
-  overflow: hidden;
-}
-
-.product-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.tag {
-  position: absolute;
-  top: 8px;
-  left: 8px;
-  background: rgba(20, 87, 41, 0.9);
-  color: #FFFFFF;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.stock-pill {
-  position: absolute;
-  bottom: 8px;
-  right: 8px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #145729;
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 3px 8px;
-  border-radius: 999px;
-}
-
-.stock-pill.out {
-  background: var(--bad-bg);
-  color: var(--bad);
-}
-
-.product-body {
-  padding: 11px;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.product-body h4 {
-  font-size: 14px;
-  line-height: 1.3;
-  margin-bottom: 3px;
-}
-
-.producer {
-  font-size: 11.5px;
-  color: var(--mut);
-}
-
-.owner-tag {
-  display: inline-block;
-  margin-top: 4px;
-  font-size: 10.5px;
-  font-weight: 700;
-  color: var(--pri);
-  background: var(--pri-soft);
-  padding: 2px 7px;
-  border-radius: 6px;
-  align-self: flex-start;
-}
-
-.price {
-  font-size: 15px;
-  font-weight: 800;
-  color: var(--pri);
-  margin: 8px 0 10px;
-}
-
-.price small {
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--mut);
-}
-
-.btn-cart {
-  width: 100%;
-  margin-top: auto;
-}
-
-.product-card-actions {
-  display: flex;
-  gap: 6px;
-  margin-top: auto;
-}
-
-.product-card-actions .btn {
-  flex: 1;
-}
-
-.product-detail-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border-radius: 14px;
-  overflow: hidden;
-  background: var(--pri-soft);
-  margin-bottom: 12px;
-}
-
-.product-detail-img img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* ===== Card Umum ===== */
-.card {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: var(--radius);
-  padding: 14px;
-  margin-bottom: 12px;
-  box-shadow: var(--shadow-sm);
-}
-
-.empty {
-  text-align: center;
-  padding: 28px 16px;
-  color: var(--mut);
-  font-size: 14px;
-}
-
-.big {
-  background: var(--pri-soft);
-  border: 1px solid color-mix(in srgb, var(--pri) 25%, transparent);
-  border-radius: 14px;
-  padding: 14px;
-  margin: 12px 0;
-  text-align: center;
-}
-
-.big small {
-  display: block;
-  font-size: 12px;
-  color: var(--mut);
-  margin-bottom: 2px;
-}
-
-.big div {
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--pri);
-}
-
-/* ===== Keranjang & Pesanan ===== */
-.cart-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.cart-left {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 0;
-  flex: 1;
-}
-
-.em, .em-sm {
-  border-radius: 12px;
-  overflow: hidden;
-  background: var(--pri-soft);
-  flex-shrink: 0;
-}
-
-.em {
-  width: 60px;
-  height: 60px;
-}
-
-.em-sm {
-  width: 48px;
-  height: 48px;
-}
-
-.em img, .em-sm img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.cart-right {
-  text-align: right;
-  flex-shrink: 0;
-}
-
-.qty-ctrl {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--bd);
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.qty-ctrl button {
-  width: 28px;
-  height: 28px;
-  background: var(--bg);
-  font-weight: 700;
-}
-
-.qty-ctrl span {
-  min-width: 28px;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.order-row {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--bd);
-}
-
-.card.order-row {
-  padding: 14px;
-  border-bottom: 1px solid var(--bd);
-}
-
-.card .order-row:last-child {
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.card .order-row:first-child {
-  padding-top: 0;
-}
-
-.order-right {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-  flex-shrink: 0;
-  text-align: right;
-}
-
-.status {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--mut);
-}
-
-.status.pending {
-  background: var(--warn-bg);
-  color: var(--warn);
-}
-
-.status.paid {
-  background: var(--good-bg);
-  color: var(--good);
-}
-
-/* ===== Pembayaran QRIS ===== */
-.payment-card {
-  text-align: center;
-  max-width: 460px;
-  margin: 0 auto;
-}
-
-.qris-image {
-  width: 100%;
-  max-width: 260px;
-  margin: 12px auto;
-  border-radius: 14px;
-  border: 1px solid var(--bd);
-  background: #fff;
-  padding: 6px;
-}
-
-.payment-note {
-  text-align: left;
-  background: var(--bg);
-  border-radius: 12px;
-  padding: 12px 14px;
-  font-size: 13px;
-  margin: 12px 0;
-}
-
-.payment-note ol {
-  margin: 6px 0 0 18px;
-}
-
-/* ===== Dashboard Petani & Admin ===== */
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-@media (min-width: 640px) {
-  .stats-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-.stat-box {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 14px;
-  padding: 12px 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.stat-box span {
-  display: block;
-  font-size: 11.5px;
-  color: var(--mut);
-  margin-bottom: 4px;
-}
-
-.stat-box strong {
-  font-size: 17px;
-  font-weight: 800;
-  color: var(--pri);
-}
-
-.quick-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
-.quick-item {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 12px 6px;
-  text-align: center;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 0.15s ease, transform 0.15s ease;
-}
-
-.quick-item:hover {
-  border-color: var(--pri);
-  transform: translateY(-1px);
-}
-
-.quick-item small {
-  font-size: 11.5px;
-}
-
-.crop {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.sub-tabs {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 10px;
-  scrollbar-width: none;
-}
-
-.sub-tabs::-webkit-scrollbar {
-  display: none;
-}
-
-.sub-tab {
-  padding: 8px 14px;
-  border-radius: 10px;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--mut);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.sub-tab.on {
-  background: var(--pri);
-  color: #FFFFFF;
-  border-color: var(--pri);
-}
-
-.admin-user-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.admin-user-row select {
-  width: auto;
-  padding: 6px 10px;
-  font-size: 12.5px;
-}
-
-.stock-inline {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.stock-inline input {
-  width: 72px;
-  padding: 6px 8px;
-  text-align: center;
-}
-
-.badge {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--bg);
-  color: var(--mut);
-  border: 1px solid var(--bd);
-}
-
-.badge.good {
-  background: var(--good-bg);
-  color: var(--good);
-  border-color: transparent;
-}
-
-.badge.bad {
-  background: var(--bad-bg);
-  color: var(--bad);
-  border-color: transparent;
-}
-
-/* ===== Akun & Profil ===== */
-.login-card {
-  max-width: 420px;
-  margin: 20px auto;
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 20px;
-  padding: 26px 20px;
-  box-shadow: var(--shadow-sm);
-}
-
-.account-logo,
-.auth-logo {
-  width: 64px;
-  height: 64px;
-  object-fit: contain;
-  margin: 0 auto 10px;
-  border-radius: 14px;
-}
-
-.subtitle {
-  font-size: 13px;
-  color: var(--mut);
-  text-align: center;
-  margin-bottom: 12px;
-}
-
-.profile-avatar {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--pri);
-  color: #FFFFFF;
-  font-size: 28px;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 10px;
-  overflow: hidden;
-  border: 3px solid var(--pri-soft);
-}
-
-.profile-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.demo-note {
-  background: var(--pri-soft);
-  color: var(--tx);
-  font-size: 12px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid color-mix(in srgb, var(--pri) 25%, transparent);
-}
-
-/* ===== Asisten AI ===== */
-.ai-fab {
-  position: fixed;
-  right: 16px;
-  bottom: calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));
-  z-index: 45;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--pri);
-  color: #FFFFFF;
-  font-size: 22px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 20px rgba(30, 122, 59, 0.35);
-  transition: transform 0.15s ease;
-}
-
-.ai-fab:hover {
-  transform: scale(1.06);
-}
-
-.ai-box {
-  background: var(--card);
-  border: 1px solid var(--bd);
-  border-radius: 18px;
-  padding: 14px;
-  box-shadow: var(--shadow-sm);
-}
-
-.ai-messages {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  max-height: 52vh;
-  overflow-y: auto;
-  padding: 6px 2px;
-  margin-bottom: 10px;
-}
-
-.ai-msg {
-  max-width: 85%;
-  padding: 10px 13px;
-  border-radius: 14px;
-  font-size: 13.5px;
-  white-space: pre-line;
-  line-height: 1.45;
-}
-
-.ai-msg.bot {
-  align-self: flex-start;
-  background: var(--bg);
-  border: 1px solid var(--bd);
-  border-bottom-left-radius: 4px;
-}
-
-.ai-msg.user {
-  align-self: flex-end;
-  background: var(--pri);
-  color: #FFFFFF;
-  border-bottom-right-radius: 4px;
-}
-
-.ai-suggestions {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-
-.ai-suggestions::-webkit-scrollbar {
-  display: none;
-}
-
-.ai-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.ai-input-row input {
-  flex: 1;
-}
-
-/* ===== Bottom Navigation Bar ===== */
-nav {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 50;
-  background: color-mix(in srgb, var(--card) 94%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-top: 1px solid var(--bd);
-  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
-}
-
-#nav-inner {
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-around;
-  gap: 2px;
-  width: 100%;
-  padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
-}
-
-#nav-inner button {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 6px 2px;
-  border-radius: 12px;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--mut);
-  line-height: 1.15;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  transition: color 0.15s ease, background 0.15s ease;
-}
-
-#nav-inner button.on {
-  color: var(--pri);
-  background: var(--pri-soft);
-}
-
-.nav-icon {
-  width: 21px;
-  height: 21px;
-  object-fit: contain;
-  opacity: 0.72;
-}
-
-#nav-inner button.on .nav-icon {
-  opacity: 1;
-}
-
-[data-theme="dark"] .nav-icon {
-  filter: invert(1) brightness(0.95);
-}
-
-.nav-badge {
-  position: absolute;
-  top: 2px;
-  right: 16%;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 4px;
-  border-radius: 999px;
-  background: var(--bad);
-  color: #FFFFFF;
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 800;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* ===== Modals ===== */
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: rgba(10, 20, 14, 0.55);
-  backdrop-filter: blur(4px);
-  display: none;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 0;
-}
-
-.modal.open {
-  display: flex;
-}
-
-@media (min-width: 560px) {
-  .modal {
-    align-items: center;
-    padding: 16px;
-  }
-}
-
-.modal-sheet {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  max-height: 90vh;
-  overflow-y: auto;
-  background: var(--card);
-  border-radius: 22px 22px 0 0;
-  padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
-  box-shadow: var(--shadow-md);
-}
-
-@media (min-width: 560px) {
-  .modal-sheet {
-    border-radius: 22px;
-    padding: 22px;
-  }
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--mut);
-  font-size: 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.modal-close:hover {
-  color: var(--tx);
-}
-
-.lbl {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--mut);
-  margin: 10px 0 5px;
-}
-
-.row-2col {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.role-chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.role-chip {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid var(--bd);
-  background: var(--bg);
-  font-weight: 700;
-  color: var(--mut);
-}
-
-.role-chip.active {
-  border-color: var(--pri);
-  background: var(--pri-soft);
-  color: var(--pri);
-}
-
-.auth-switch {
-  margin: 14px 0 0;
-}
-
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.check-row input[type="checkbox"] {
-  width: auto;
-}
-
-/* ===== Toast ===== */
-.toast {
-  position: fixed;
-  left: 50%;
-  bottom: calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));
-  transform: translateX(-50%) translateY(16px);
-  z-index: 200;
-  background: #142218;
-  color: #FFFFFF;
-  padding: 10px 16px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  max-width: calc(100vw - 32px);
-  text-align: center;
-  opacity: 0;
-  pointer-events: none;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-
-/* ===== Responsif Layar Kecil ===== */
-@media (max-width: 420px) {
-  .brand-caption {
-    display: none;
-  }
-
-  .header-actions {
-    gap: 4px;
-  }
-
-  .icon-btn,
-  .avatar {
-    width: 34px;
-    height: 34px;
-    font-size: 15px;
-  }
-
-  .btn-install {
-    padding: 6px 10px;
-    font-size: 11.5px;
-  }
-
-  #nav-inner button {
-    font-size: 10px;
-    padding: 6px 1px;
-  }
-
-  .quick-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E7A3B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="description" content="TANILUR — Marketplace hasil tani segar langsung dari petani lokal.">
+  <title>TANILUR — Marketplace Hasil Tani</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand-lockup" onclick="show('beranda')" style="cursor:pointer">
+        <img src="assets/logo-tanilur.png" alt="Logo TANILUR" onerror="this.style.display='none'">
+        <div>
+          <h1>TANILUR</h1>
+          <span class="brand-caption">Pasar Hasil Tani Modern</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm btn-install hidden" id="btn-install-pwa" onclick="installPWA()">Install</button>
+        <button class="icon-btn" onclick="show('ai')" title="Asisten AI" aria-label="Asisten AI">🤖</button>
+        <button class="icon-btn" onclick="toggleTheme()" title="Ganti tema" aria-label="Ganti tema">🌓</button>
+        <button class="btn btn-sm fill" id="btn-header-login" onclick="openLoginModal('konsumen')">Masuk</button>
+        <button class="avatar hidden" id="avatar-btn" onclick="show('akun')" aria-label="Profil akun">?</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="s-beranda" class="screen on">
+        <div class="home-hero">
+          <div class="home-hero-text">
+            <span class="eyebrow">LANGSUNG DARI KEBUN LOKAL</span>
+            <h2>Hasil tani segar, harga adil untuk semua.</h2>
+            <p>Terhubung langsung dengan petani pilihan dengan stok real-time dan pembayaran terverifikasi.</p>
+          </div>
+          <div class="home-hero-actions">
+            <button class="btn fill btn-sm" onclick="document.getElementById('search-input').focus()">Belanja Sekarang</button>
+            <button class="btn btn-sm btn-ghost-light" id="hero-seller-btn" onclick="handleSellerCta()">Mulai Jual</button>
+            <!-- Ganti href dengan link GitHub Releases jika file APK tidak ditaruh di folder www/download/ -->
+            <a href="./download/tanilur.apk" class="btn btn-sm btn-ghost-light" id="download" download>Download APK</a>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <input type="search" id="search-input" placeholder="Cari cabai, tomat, kentang, atau nama petani..." autocomplete="off">
+        </div>
+        <div class="chips-scroll" id="cat-chips"></div>
+        <div class="section-bar">
+          <h3>Lapak E-Commerce</h3>
+          <span id="katalog-count" class="meta"></span>
+        </div>
+        <div class="product-grid" id="katalog-grid"></div>
+      </section>
+
+      <section id="s-keranjang" class="screen">
+        <h2>Keranjang Belanja</h2>
+        <div id="keranjang-content"></div>
+      </section>
+
+      <section id="s-pembayaran" class="screen">
+        <div id="pembayaran-content"></div>
+      </section>
+
+      <section id="s-pesanan" class="screen">
+        <h2>Riwayat Pesanan</h2>
+        <div id="pesanan-content"></div>
+      </section>
+
+      <section id="s-toko" class="screen">
+        <div id="toko-content"></div>
+      </section>
+
+      <section id="s-keuangan" class="screen">
+        <div id="keuangan-content"></div>
+      </section>
+
+      <section id="s-admin" class="screen">
+        <div id="admin-content"></div>
+      </section>
+
+      <section id="s-ai" class="screen">
+        <div id="ai-content"></div>
+      </section>
+
+      <section id="s-akun" class="screen">
+        <h2>Profil &amp; Akun</h2>
+        <div id="akun-content"></div>
+      </section>
+    </main>
+  </div>
+
+  <button class="ai-fab" id="ai-fab" onclick="show('ai')" title="Tanya Asisten AI Tanilur" aria-label="Tanya Asisten AI">🤖</button>
+
+  <nav aria-label="Navigasi utama">
+    <div id="nav-inner"></div>
+  </nav>
+
+  <!-- Modal Auth -->
+  <div class="modal" id="modal-login">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeLoginModal()" aria-label="Tutup">✕</button>
+      <img class="auth-logo" src="assets/logo-tanilur.png" alt="Logo TANILUR" onerror="this.style.display='none'">
+      <h2 class="text-center" id="auth-title">Masuk ke TANILUR</h2>
+      <p class="subtitle" id="auth-subtitle">Masuk menggunakan username dan kata sandi</p>
+
+      <div id="register-name-wrap" class="hidden">
+        <div class="lbl">Nama Lengkap</div>
+        <input type="text" id="auth-fullname" placeholder="Contoh: Budi Santoso" maxlength="50">
+      </div>
+
+      <div class="lbl">Username</div>
+      <input type="text" id="auth-username" placeholder="Masukkan username (3–24 karakter)" autocomplete="username" maxlength="24">
+
+      <div class="lbl">Kata sandi</div>
+      <input type="password" id="auth-password" placeholder="Masukkan kata sandi" autocomplete="current-password">
+
+      <div id="register-role-wrap" class="hidden">
+        <div class="lbl">Daftar sebagai</div>
+        <div class="role-chips">
+          <button type="button" class="role-chip active" data-role="konsumen" onclick="selectLoginRole('konsumen')">
+            <span>🛒</span>Konsumen
+          </button>
+          <button type="button" class="role-chip" data-role="petani" onclick="selectLoginRole('petani')">
+            <span>🚜</span>Petani
+          </button>
+        </div>
+      </div>
+
+      <button class="btn fill btn-lg" id="auth-submit" style="width:100%;margin-top:16px" onclick="loginAccount()">Masuk</button>
+      <p class="subtitle auth-switch">
+        <span id="auth-switch-text">Belum punya akun?</span>
+        <button type="button" class="link-btn-inline" id="auth-switch-btn" onclick="setAuthMode('register')">Daftar sekarang</button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Modal Detail Produk -->
+  <div class="modal" id="modal-product">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeProductModal()" aria-label="Tutup">✕</button>
+      <div id="modal-product-body"></div>
+    </div>
+  </div>
+
+  <!-- Modal Form Produk (Tambah/Edit) -->
+  <div class="modal" id="modal-product-form">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeProductFormModal()" aria-label="Tutup">✕</button>
+      <h2 id="pf-title" style="margin-top:0">Tambah Produk</h2>
+      <div id="pf-owner-info" class="demo-note hidden" style="text-align:left;margin:0 0 10px"></div>
+      <input type="hidden" id="pf-id">
+      <div class="lbl">Nama Produk</div>
+      <input type="text" id="pf-name" placeholder="Contoh: Cabai Merah Keriting">
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Kategori</div>
+          <select id="pf-cat">
+            <option value="sayur">Sayur</option>
+            <option value="buah">Buah</option>
+            <option value="bumbu">Bumbu</option>
+            <option value="biji">Biji-bijian</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Harga (Rp)</div>
+          <input type="number" id="pf-price" min="0" value="15000">
+        </div>
+        <div>
+          <div class="lbl">Satuan</div>
+          <select id="pf-unit">
+            <option value="kg">kg</option>
+            <option value="ikat">ikat</option>
+            <option value="buah">buah</option>
+            <option value="pack">pack</option>
+          </select>
+        </div>
+      </div>
+      <div class="row-2col">
+        <div>
+          <div class="lbl">Stok</div>
+          <input type="number" id="pf-stock" min="0" value="20">
+        </div>
+        <div>
+          <div class="lbl">Asal Daerah</div>
+          <input type="text" id="pf-area" placeholder="Klaten">
+        </div>
+      </div>
+      <div class="lbl">URL Foto Produk (opsional)</div>
+      <input type="url" id="pf-image" placeholder="https://...">
+      <div class="lbl">Deskripsi Singkat</div>
+      <textarea id="pf-desc" rows="2" placeholder="Hasil panen segar hari ini..."></textarea>
+      <label class="check-row">
+        <input type="checkbox" id="pf-organic"> <span>Produk Organik</span>
+      </label>
+      <div class="btns">
+        <button type="button" class="btn" onclick="closeProductFormModal()">Batal</button>
+        <button type="button" class="btn fill" onclick="saveProductForm()">Simpan Produk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Edit Pengguna (Admin) -->
+  <div class="modal" id="modal-user-form">
+    <div class="modal-sheet">
+      <button class="modal-close" onclick="closeUserFormModal()" aria-label="Tutup">✕</button>
+      <h2 id="uf-title" style="margin-top:0">Tambah Pengguna Baru</h2>
+      <input type="hidden" id="uf-id">
+
+      <div class="lbl">Nama Lengkap</div>
+      <input type="text" id="uf-fullname" placeholder="Contoh: Budi Santoso">
+
+      <div class="lbl">Username</div>
+      <input type="text" id="uf-username" placeholder="3–24 karakter (huruf/angka/_.-)">
+
+      <div class="lbl">Kata Sandi</div>
+      <input type="text" id="uf-password" placeholder="Minimal 6 karakter">
+
+      <div class="lbl">Role Akun</div>
+      <select id="uf-role">
+        <option value="konsumen">Konsumen</option>
+        <option value="petani">Petani</option>
+      </select>
+
+      <div class="lbl">Alamat (opsional)</div>
+      <input type="text" id="uf-address" placeholder="Contoh: Klaten / Sleman">
+
+      <div class="btns" style="margin-top:16px">
+        <button type="button" class="btn" onclick="closeUserFormModal()">Batal</button>
+        <button type="button" class="btn fill" id="uf-submit" onclick="adminSaveUser()">Simpan Pengguna</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  https://ssgvzctbmdvcnsnxzknm.supabase.co/rest/v1/
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>
